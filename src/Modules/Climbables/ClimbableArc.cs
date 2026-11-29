@@ -145,7 +145,7 @@ public class ClimbableArc : UpdatableAndDeletable, IClimbJumpVine, IDrawable
 
 	Vector2 IClimbableVine.Pos(int index)
 	{
-		return this.nodes[index];
+		return nodes[Mathf.Clamp(index, 0, nodes.Length)];
 	}
 
 	void IClimbableVine.Push(int index, Vector2 movement)

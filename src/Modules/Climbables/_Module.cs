@@ -40,7 +40,7 @@ public static class _Module
 			{
 				float num3 = float.MaxValue;
 
-				for (int j = 0; j < vPos.vine.TotalPositions(); j++)
+				for (int j = 0; j < vPos.vine.TotalPositions() - 1; j++)
 				{
 					if (self.OverlappingSegment(vPos.vine.Pos(j), vPos.vine.Rad(j), vPos.vine.Pos(j + 1), vPos.vine.Rad(j + 1), vector, rad))
 					{

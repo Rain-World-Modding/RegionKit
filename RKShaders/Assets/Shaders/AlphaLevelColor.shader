@@ -37,7 +37,7 @@ Shader "Futile/AlphaLevelColor"
                 sampler2D _NoiseTex;
                 sampler2D _PreLevelColorGrab;
 
-                //sampler2D _GrabTexture;
+                sampler2D _GrabTexture;
                 
                 uniform float _RAIN;
                 uniform float4 _spriteRect;
@@ -117,12 +117,17 @@ else
 
     // take shadow from original level (we could try to reverse it properly or use lightmap system but this is how original RK AlphaLevelColor shader does it)
     float4 origLevelCol = tex2D(_LevelTex, textCoord);
-    int origLevelDepth = round(origLevelCol.x * 255);
+    uint origLevelDepth = (uint)round(origLevelCol.x * 255);
     if (origLevelDepth <= 90) {
         shadow = 1.0;
     }
     
 	red = fmod(red-1, 30.0);//depth
+
+    // depth clipping for AlphaLevelColor
+    if ((uint)red > (origLevelDepth % 30)) {
+        return float4(0,0,0,0);
+    }
     
     // this actually isn't in the original RK AlphaLevelColor shader I think but it is useful anyways
 	if (shadow != 1 && red >= 5) {//casting shadows from objects
@@ -145,14 +150,13 @@ else
 
 	setColor = lerp(setColor, tex2D(_PalTex, float2((5.5 + rbcol*25)/32.0, 6.5 / 8.0) ), (green >= 4 ? 0.2 : 0.0) * _Grime);
    
-    // no decal color for you!
-	/*if (effectCol == 100) { //colored props
+	if (effectCol == 100) { //colored props
 		half4 decalCol = tex2D(_MainTex, float2((255.5-round(texcol.z*255.0))/1400.0, 799.5/800.0));
 		if(paletteColor == 2) decalCol = lerp(decalCol, half4(1, 1, 1, 1), 0.2 - shadow*0.1);
 		decalCol = lerp(decalCol, fogCol, red/60.0);
 		setColor = lerp(lerp(setColor, decalCol, 0.7), setColor*decalCol*1.5,  lerp(0.9, 0.3+0.4*shadow, saturate((red-3.5)*0.3) ) );
 	}
-	else*/ if (green > 0 && green < 3) {//effect colors
+	else if (green > 0 && green < 3) {//effect colors
 		setColor = lerp(setColor,
                         lerp(lerp(tex2D(_PalTex, float2(30.5/32.0, (5.5-(effectCol-1)*2)/8.0)),
                                   tex2D(_PalTex, float2(31.5/32.0, (5.5-(effectCol-1)*2)/8.0)),
@@ -176,6 +180,7 @@ else
   
 if (checkMaskOut) {
 	float4 grabTexCol = tex2D(_PreLevelColorGrab, float2(i.scrPos.x, i.scrPos.y));
+	//float4 grabTexCol = tex2D(_GrabTexture, float2(i.scrPos.x, i.scrPos.y));
  	if (grabTexCol.x > 1.0/255.0 || grabTexCol.y != 0.0 || grabTexCol.z != 0.0){
         setColor.w = 0;
    	}

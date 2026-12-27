@@ -60,7 +60,12 @@ public class SlideShowUAD : UpdatableAndDeletable, IDrawable
 		FContainer? newContatiner)
 	{
 		//newContatiner ??= rCam.ReturnFContainer(_Data.container.ToString());
-		newContatiner ??= rCam.ReturnFContainer(_thisInstant.container.ToString());
+		var useContainer = _thisInstant.container;
+		if (_thisInstant.shader == "AlphaLevelColor")
+		{
+			useContainer = (ContainerCodes)Math.Max((int)_thisInstant.container, (int)ContainerCodes.Foreground);
+		}
+		newContatiner ??= rCam.ReturnFContainer(useContainer.ToString());
 		foreach (FSprite fsprite in sLeaser.sprites)
 		{
 			fsprite.RemoveFromContainer();
@@ -128,7 +133,7 @@ public class SlideShowUAD : UpdatableAndDeletable, IDrawable
 		}
 		if (_thisInstant.container != _prevInstant.container)
 		{
-			AddToContainer(sLeaser, rCam, rCam.ReturnFContainer(_thisInstant.container.ToString()));
+			AddToContainer(sLeaser, rCam, null);
 		}
 	}
 	public void InitiateSprites(
@@ -158,8 +163,7 @@ public class SlideShowUAD : UpdatableAndDeletable, IDrawable
 		AddToContainer(
 			sLeaser,
 			rCam,
-			// null
-			rCam.ReturnFContainer(_thisInstant.container.ToString())
+			null
 			);
 	}
 }

@@ -160,7 +160,7 @@ public class ClimbableArc : UpdatableAndDeletable, IClimbJumpVine, IDrawable
 
 	int IClimbableVine.TotalPositions()
 	{
-		return this.nodeCount;
+		return nodeCount;
 	}
 
 	SoundID IClimbJumpVine.GrabSound() => SoundID.Slugcat_Grab_Beam;

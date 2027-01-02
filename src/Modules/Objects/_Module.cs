@@ -96,6 +96,7 @@ public static class _Module
 		typeof(SlipperyZone), _Enums.SlipperyZone, _Enums.GameplayCategory);
 
 		RegisterManagedObject<ColoredSSFuses, ColoredSSFusesData, ManagedRepresentation>(_Enums.ColoredSSFuses, _Enums.DecorationsCategory);
+		RegisterEmptyObjectType<WaterMin, ManagedRepresentation>("WaterMin", _Enums.GameplayCategory.value);
 	}
 
 	internal static void Enable()
@@ -133,6 +134,7 @@ public static class _Module
 			GreenSparksDir.Implementation.Apply();
 
 			_CompatHooks.Enable();
+			WaterMin.Apply();
 
 			LoadShaders();
 		}
@@ -173,7 +175,7 @@ public static class _Module
 		ColoredSSFuses.Undo();
 		ColoredMudPit.Undo();
 		GreenSparksDir.Implementation.Undo();
-
+		WaterMin.Undo();
 		_CompatHooks.Disable();
 	}
 

@@ -28,6 +28,7 @@ public static class _Module
 		PaletteEffectColor.__RegisterBuilder();
 		//LocustSwarmBuilder.__RegisterBuilder();
 		Rumbles.__RegisterBuilder();
+		CycleDrain.__RegisterBuilder();
 
 		LoadShaders();
 	}
